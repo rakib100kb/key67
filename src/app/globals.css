@@ -1,0 +1,64 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --toolkit-bg: #f4f1ea;
+  --toolkit-surface: #ffffff;
+  --toolkit-surface-raised: #ffffff;
+  --toolkit-surface-input: #ffffff;
+  --toolkit-border: rgba(15, 23, 42, 0.1);
+  --toolkit-border-strong: rgba(15, 23, 42, 0.16);
+  --toolkit-text: #0f172a;
+  --toolkit-text-muted: #64748b;
+  --toolkit-text-subtle: #94a3b8;
+  --toolkit-accent: #059669;
+  --toolkit-accent-hover: #047857;
+  --toolkit-danger: #dc2626;
+  --toolkit-warning: #d97706;
+  --toolkit-info: #2563eb;
+  --background: var(--toolkit-bg);
+  --foreground: var(--toolkit-text);
+  scrollbar-gutter: stable;
+}
+
+html,
+body {
+  min-width: 0;
+  max-width: 100%;
+  min-height: 100%;
+  overflow-x: clip;
+}
+
+body {
+  color: var(--foreground);
+  background: var(--background);
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+@keyframes toolkit-page-in {
+  from { opacity: 0.72; }
+  to { opacity: 1; }
+}
+
+.toolkit-page-transition {
+  min-width: 0;
+  max-width: 100%;
+  overflow-x: clip;
+  animation: toolkit-page-in 140ms ease-out both;
+}
+
+.toolkit-page-transition > * {
+  min-width: 0;
+  max-width: 100%;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .toolkit-page-transition { animation: none; }
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+}
